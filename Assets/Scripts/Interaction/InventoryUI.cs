@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
-using UnityEngine;
+
 using UnityEngine.Rendering;
+using UnityEngine;
+
+using System.Collections.Generic;
+using System.ComponentModel;
 
 public class InventoryUI : MonoBehaviour
 {

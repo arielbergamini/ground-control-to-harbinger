@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/JourneyScene.unity
     guid: fc8ecc65ffe2b6343894ceb7ee5fe31b
+  - enabled: 1
+    path: Assets/Scenes/WinScreen.unity
+    guid: be27e44db1f97174287779add0b1c014
   m_configObjects: {}

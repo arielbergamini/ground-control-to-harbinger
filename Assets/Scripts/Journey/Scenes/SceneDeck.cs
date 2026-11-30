@@ -19,6 +19,8 @@ public class SceneDeck : MonoBehaviour
     public GameObject logPanel;
     public GameObject back;
     public GameObject textbox;
+    public GameObject rations;
+    public GameObject rationsPanel;
 
     //public UnityEvent clearText;
     //bool crewApresent =false;
@@ -41,10 +43,12 @@ public class SceneDeck : MonoBehaviour
         crewA.SetActive(false);
         crewB.SetActive(false);
         log.SetActive(false);
+        rationsPanel.SetActive(false);
 
         // Show log elements
         back.SetActive(true);
         logPanel.SetActive(true);
+        rations.SetActive(true);
     }
 
     public void OpenCrewA()
@@ -81,6 +85,10 @@ public class SceneDeck : MonoBehaviour
         print("Rations");
 
         // Hide Log
+        logPanel.SetActive(false);
+
+        // Show Rations screen elements
+        rationsPanel.SetActive(true);
 
     }
 
@@ -95,6 +103,7 @@ public class SceneDeck : MonoBehaviour
         textbox.SetActive(false);
         logPanel.SetActive(false);
         textbox.SetActive(false);
+        rationsPanel.SetActive(false);
 
         //clearText.Invoke();
 
@@ -115,6 +124,7 @@ IEnumerator EventStarter()
         crewBPanel.SetActive(false);
         log.SetActive(true);
         textbox.SetActive(false);
+        rationsPanel.SetActive (false);
 
         // For screenTransition in future, replace 0 with seconds
         yield return new WaitForSeconds(0);
