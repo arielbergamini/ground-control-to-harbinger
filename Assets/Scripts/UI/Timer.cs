@@ -11,8 +11,12 @@ using System.Collections;
 //
 //
 
+
 public class Timer : MonoBehaviour
 {
+    //clock sounds
+    public AudioSource audioSrc;
+    public AudioClip[] tickSounds;
 
     public float startTime;
     private float timeLeft;
@@ -36,9 +40,15 @@ public class Timer : MonoBehaviour
     public float fadeDuration = 1f;
     public float holdTime = 1.5f;
 
+    private void Awake()
+    {
+        if (audioSrc == null)
+        {
+            audioSrc = gameObject.AddComponent<AudioSource>();
+        }
+    }
 
     //success; transition to journey scene
-    //make fade-out for other end
     IEnumerator SceneEnd_Success()
     {
         yield return new WaitForSeconds(endDelay);
@@ -94,6 +104,7 @@ public class Timer : MonoBehaviour
         else if (gameRunning)
         {
             //timer's done!
+            tickingActive = false;
             gameRunning = false;
             startButton.gameObject.SetActive(true);
             timerText.gameObject.SetActive(false);
@@ -116,9 +127,13 @@ public class Timer : MonoBehaviour
         }
     }
 
+    //what do we do when we press play?
+    //we let the player move & start the timer countdown
     public void StartClicked()
     {
         titleScreen.SetActive(false);
+        tickingActive = true;
+        StartCoroutine(TickingTimer()); 
 
         gameRunning = true;
         timeLeft = startTime;
@@ -127,5 +142,28 @@ public class Timer : MonoBehaviour
 
         PlayerCam.setLookEnabled(true);
         Player.canMove = true;
+    }
+
+    //make the tick/tock sounds
+    public bool tickingActive = true;
+    IEnumerator TickingTimer()
+    {
+        int x = 0;
+        if (tickSounds.Length >= 2)
+        {
+            while (tickingActive)
+            {
+                x++;
+                if (x % 2 == 0)
+                {
+                    audioSrc.PlayOneShot(tickSounds[0], 1f); //tick
+                }
+                else
+                {
+                    audioSrc.PlayOneShot(tickSounds[1], 1f); //tock
+                }
+                yield return new WaitForSeconds(.5f);
+            }
+         }
     }
 }
