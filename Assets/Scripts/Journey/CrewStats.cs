@@ -14,8 +14,6 @@ public class CrewStats : MonoBehaviour
         
     }
 
-    public enum CrewMember {NULL, Jackie, Logan, Steve, Vera};
-
     public CrewMember crewName;
 
     [Range(-1, 1)]
