@@ -26,8 +26,6 @@ public class CrewSlot
             portrait.sprite = astronaut.icon;
             portrait.gameObject.SetActive(true);
         }
-
-        //crewStats.crewName = astronaut.crewMember;
     }
 
     //hide panel

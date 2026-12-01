@@ -57,10 +57,29 @@ public class PersistentInventory : MonoBehaviour
         if (owned.Count == 0) { return "nothing"; }
 
         List<string> itemDesc = new List<string>();
+        List<string> astronauts = new List<string>();
+
         foreach (var pair in owned)
         {
-            itemDesc.Add($"{pair.Value} {pair.Key.name}");
+            if (pair.Key.crewMember != CrewMember.NULL)
+            {
+                astronauts.Add(pair.Key.id); //don't add count for astronauts
+            }
+            else
+            {
+                itemDesc.Add($"{pair.Value} {pair.Key.name}");
+            }
         }
-        return string.Join(", ", itemDesc);
+
+        string result = "";
+        if (itemDesc.Count > 0)
+        {
+            result += "Supplies: " + string.Join(", ", itemDesc) + "\n";
+        }
+        if (astronauts.Count > 0)
+        {
+            result += (result != "" ? "\n" : "") + "Crew: " + string.Join(", ", astronauts);
+        }
+        return result;
     }
 }
