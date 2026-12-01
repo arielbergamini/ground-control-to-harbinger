@@ -74,11 +74,11 @@ public class PersistentInventory : MonoBehaviour
         string result = "";
         if (itemDesc.Count > 0)
         {
-            result += "Supplies: " + string.Join(", ", itemDesc) + "\n";
+            result += string.Join(", ", itemDesc) + "\n";
         }
         if (astronauts.Count > 0)
         {
-            result += (result != "" ? "\n" : "") + "Crew: " + string.Join(", ", astronauts);
+            result += (result != "" ? "\n" : "") + "Surviving crew: " + string.Join(", ", astronauts);
         }
         return result;
     }

@@ -56,11 +56,32 @@ public class DropZone : MonoBehaviour
         }
 
         List<string> tally = new List<string>();
+        List<string> astronauts = new List<string>();
+
         foreach (var pair in itemCounts)
         {
-            tally.Add($"{pair.Value}x {pair.Key.name}");
+            if (pair.Key.crewMember != CrewMember.NULL)
+            {
+                astronauts.Add(pair.Key.id); //don't add count for astronauts
+            }
+            else
+            {
+                tally.Add($"{pair.Value}x {pair.Key.name}");
+            }
         }
 
-        return string.Join("\n", tally);
+
+        string result = "";
+        if (tally.Count > 0)
+        {
+            result += string.Join("\n", tally);
+        }
+        if (astronauts.Count > 0)
+        {
+            result += (result != "" ? "\n" : "") + string.Join(", ", astronauts);
+        }
+
+
+        return result;
     }
 }

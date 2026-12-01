@@ -56,7 +56,7 @@ public class Timer : MonoBehaviour
 
         string scavSummary = PersistentInventory.Instance != null ? PersistentInventory.Instance.GetScavSummary() : "nothing";
 
-        transitionText.text = $"You managed to escape with {scavSummary}.";
+        transitionText.text = $"You managed to escape with {scavSummary}";
         transitionPanel.blocksRaycasts = true; //cover the screen
 
         //fade in to the scene
