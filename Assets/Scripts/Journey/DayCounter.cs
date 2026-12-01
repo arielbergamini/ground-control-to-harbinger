@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 
 
@@ -12,6 +13,8 @@ public class DayCounter : MonoBehaviour
     public TextMeshProUGUI dayCountText;
 
     public GameObject rationsPanel;
+    //public GameObject logPanel;
+    public TextMeshProUGUI logText;
     public GameObject backButton;
     public GameObject logButton;
     public GameObject crewA;
@@ -25,23 +28,21 @@ public class DayCounter : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void NextDay()
     {
-        // Increase number of days, update log display
+        // Increase number of days, update log panel
         if (currentDay == randomEvent.journeyLength)
         {
             SceneManager.LoadScene("WinScreen");
         }
-        currentDay++;
-        dayCountText.text = "DAY " + currentDay;
-
-
+        else
+        {
+            currentDay++;
+            dayCountText.text = "DAY " + currentDay;
+            var currentEvent = randomEvent.JourneyEventList[currentDay - 1];
+            string currentEventText = randomEvent.eventText[currentEvent];
+            logText.text = currentEventText;
+        }
 
         // Replenish/Starve CrewMembers
 

@@ -1752,6 +1752,21 @@ MonoBehaviour:
   shootingStar: 3
   UFOAttack: 3
   rescue: 1
+  StartText: You have left Planet X.
+  StandardText: Standard Day. Nothing happens.
+  PowerText: Power goes out!
+  StrangerBadText: A mysterious stranger arrives. Turns out they were bad.
+  StrangerGoodText: A mysterious stranger arrives. Turns out they were friendly!
+  EngineText: Engine is broken down.
+  AsteroidText: Asteroid field!
+  GroundText: You have landed somewhere.
+  SicknessText: Sickness on board!
+  SupplyText: You found some supplies!
+  StarText: A shooting star! Make a wish!
+  UFOText: A UFO!
+  RescueText: You're rescued! Woohoo!
+  ArriveText: You are almost at Earth!
+  JourneyEventList: 
 --- !u!114 &559940676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1792,6 +1807,7 @@ MonoBehaviour:
   rations: {fileID: 559940676}
   dayCountText: {fileID: 1210545263}
   rationsPanel: {fileID: 2005638429}
+  logText: {fileID: 578075714}
   backButton: {fileID: 1959378765}
   logButton: {fileID: 1166922647}
   crewA: {fileID: 1982758742}
@@ -1853,7 +1869,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lorum Impsum
+  m_text: You have just left Planet X.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3e0f615350228974ca0922b1ad5004b0, type: 2}
   m_sharedMaterial: {fileID: 2463513389182496650, guid: 3e0f615350228974ca0922b1ad5004b0, type: 2}

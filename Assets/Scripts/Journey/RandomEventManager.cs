@@ -2,6 +2,8 @@ using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using NUnit.Framework.Internal.Execution;
+using System.ComponentModel.Design;
 
 public class RandomEventManager : MonoBehaviour
 {
@@ -32,8 +34,9 @@ public class RandomEventManager : MonoBehaviour
     public int rescue = 1;
 
 
-     enum RandomEvent
+     public enum RandomEvent
     {
+        Start,
         Standard,
         Power,
         StrangerBad,
@@ -48,16 +51,52 @@ public class RandomEventManager : MonoBehaviour
         Rescue,
         Arrive
     }
-    
+
+    [Header("EVENT DESCRIPTIONS")]
+
+    public string StartText;
+    public string StandardText;
+    public string PowerText;
+    public string StrangerBadText;
+    public string StrangerGoodText;
+    public string EngineText;
+    public string AsteroidText;
+    public string GroundText;
+    public string SicknessText;
+    public string SupplyText;
+    public string StarText;
+    public string UFOText;
+    public string RescueText;
+    public string ArriveText;
+
+    List<RandomEvent> MasterEventList = new List<RandomEvent>();
+    public List<RandomEvent> JourneyEventList = new List<RandomEvent>();
+    public Dictionary<RandomEvent, string> eventText = new Dictionary<RandomEvent, string>();
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+        eventText.Add(RandomEvent.Start, StartText);
+        eventText.Add(RandomEvent.Standard, StandardText);
+        eventText.Add(RandomEvent.Power, PowerText);
+        eventText.Add(RandomEvent.StrangerBad, StrangerBadText);
+        eventText.Add(RandomEvent.StrangerGood, StrangerGoodText);
+        eventText.Add(RandomEvent.Engine, EngineText);
+        eventText.Add(RandomEvent.Asteroid, AsteroidText);
+        eventText.Add(RandomEvent.Ground, GroundText);
+        eventText.Add(RandomEvent.Sickness, SicknessText);
+        eventText.Add(RandomEvent.Supply, SupplyText);
+        eventText.Add(RandomEvent.Star, StarText);
+        eventText.Add(RandomEvent.UFO, UFOText);
+        eventText.Add(RandomEvent.Arrive, ArriveText);
+
         //int total = standardEvents + powerOutage + strangersBad + strangersGood + engineMalfunction
         //    + asteroids + groundControl + sickness + supplyDrop + shootingStar + UFOAttack + rescue;
 
-        List<RandomEvent> MasterEventList = new List<RandomEvent>();
-        List<RandomEvent> JourneyEventList = new List<RandomEvent>();
+        //List<RandomEvent> MasterEventList = new List<RandomEvent>();
+        //List<RandomEvent> JourneyEventList = new List<RandomEvent>();
 
         // Adds each type of event to a list a given number of times
         AddEventsToList(RandomEvent.Standard, standardEvents, MasterEventList);
@@ -77,6 +116,7 @@ public class RandomEventManager : MonoBehaviour
         Shuffle(MasterEventList);
 
         // Creates a list of events on the Journey; Final event is arrival/win
+        JourneyEventList.Add(RandomEvent.Start);
         for (int i = 0; i < journeyLength-2; i++)
         {
             JourneyEventList.Add(MasterEventList[i]);
