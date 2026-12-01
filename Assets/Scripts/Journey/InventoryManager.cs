@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
@@ -31,7 +32,7 @@ public class InventoryManager : MonoBehaviour
     public bool ASTRONAUT_steve;
     public bool ASTRONAUT_vera;
 
-    void Start()
+    void Awake()
     {
         PersistentInventory stash = PersistentInventory.Instance;
         if (stash == null)
@@ -39,12 +40,6 @@ public class InventoryManager : MonoBehaviour
             Debug.LogWarning("PersistentInventory instance not found");
             return;
         }
-
-        //astronaut debugging
-        Debug.Log($"jackie slot: {(jackieItem == null ? "empty" : jackieItem.name)} | count: {stash.GetCount(jackieItem)}");
-        Debug.Log($"logan slot: {(loganItem == null ? "empty" : loganItem.name)} | count: {stash.GetCount(loganItem)}");
-        Debug.Log($"steve slot: {(steveItem == null ? "empty" : steveItem.name)} | count: {stash.GetCount(steveItem)}");
-        Debug.Log($"vera slot: {(veraItem == null ? "empty" : veraItem.name)} | count: {stash.GetCount(veraItem)}");
 
         //Items stored as ints & bools map to a stash created from the persistent inventory object. they pull from the stash to reflect
         //inventory amounts in the journey scene!
@@ -71,5 +66,16 @@ public class InventoryManager : MonoBehaviour
         ASTRONAUT_logan = stash.Has(loganItem);
         ASTRONAUT_steve = stash.Has(steveItem);
         ASTRONAUT_vera = stash.Has(veraItem);
+    }
+
+    //getter to help CrewUI
+    public List<Item> GetAstronauts()
+    {
+        var list = new List<Item>();
+        if (ASTRONAUT_jackie) { list.Add(jackieItem); }
+        if (ASTRONAUT_logan) { list.Add(loganItem); }
+        if (ASTRONAUT_steve) { list.Add(steveItem); }
+        if (ASTRONAUT_vera) { list.Add(veraItem); }
+        return list;
     }
 }
